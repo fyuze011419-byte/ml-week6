@@ -16,7 +16,7 @@
 | `swiss3.csv` | 200 張紙幣（真、假各 100），6 個量測值 |
 | `results/` | 程式輸出的圖與表 |
 
-程式來源：01–04 為課程教材【請確認】；`LDA.R` 參考 <https://rpubs.com/Nolan/298913>；`svm_iris.R` 參考 <https://guomin-h-a.github.io/2020/03/24/R-support-vector-machine/>
+程式來源：01–04 為課程教材；`LDA.R` 參考 <https://rpubs.com/Nolan/298913>；`svm_iris.R` 參考 <https://guomin-h-a.github.io/2020/03/24/R-support-vector-machine/>
 
 ## 執行方式
 
