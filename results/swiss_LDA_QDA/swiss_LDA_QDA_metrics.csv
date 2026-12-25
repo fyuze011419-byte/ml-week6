@@ -1,0 +1,7 @@
+"method","accuracy","balanced_accuracy","sensitivity","specificity","false_negative","false_positive"
+"LDA_Train",1,1,1,1,0,0
+"QDA_Train",1,1,1,1,0,0
+"LDA_5fold",1,1,1,1,0,0
+"QDA_5fold",1,1,1,1,0,0
+"LDA_Test",0.983333333333333,0.983333333333333,1,0.966666666666667,0,1
+"QDA_Test",0.983333333333333,0.983333333333333,1,0.966666666666667,0,1

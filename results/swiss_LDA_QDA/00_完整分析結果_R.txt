@@ -1,0 +1,205 @@
+執行時間： 2026-12-24 21:30:52 CST 
+===========================================================
+PPTX：ML_week2r (1).pptx，82 頁；腳本：03_swiss_LDA_QDA.R
+===========================================================
+資料檔： swiss3.csv  | 結果目錄： results/swiss_LDA_QDA 
+
+=== 紙幣資料：200 筆、6 項量測 ===
+[1] 200   8
+
+real fake 
+ 100  100 
+   type         length           left           right           bottom            top             diag      
+ real:100   Min.   :213.8   Min.   :129.0   Min.   :129.0   Min.   : 7.200   Min.   : 7.70   Min.   :137.8  
+ fake:100   1st Qu.:214.6   1st Qu.:129.9   1st Qu.:129.7   1st Qu.: 8.200   1st Qu.:10.10   1st Qu.:139.5  
+            Median :214.9   Median :130.2   Median :130.0   Median : 9.100   Median :10.60   Median :140.4  
+            Mean   :214.9   Mean   :130.1   Mean   :130.0   Mean   : 9.418   Mean   :10.65   Mean   :140.5  
+            3rd Qu.:215.1   3rd Qu.:130.4   3rd Qu.:130.2   3rd Qu.:10.600   3rd Qu.:11.20   3rd Qu.:141.5  
+            Max.   :216.3   Max.   :131.0   Max.   :131.1   Max.   :12.700   Max.   :12.30   Max.   :142.4  
+
+=== 類別平均數 ===
+  type  length    left   right bottom    top    diag
+1 real 214.969 129.943 129.720  8.305 10.168 141.517
+2 fake 214.823 130.300 130.193 10.530 11.133 139.450
+
+=== 訓練／測試類別數 ===
+Train
+real fake 
+  70   70 
+Test
+real fake 
+  30   30 
+null device 
+          1 
+
+=== LDA 模型 ===
+Call:
+lda(formula_s, data = train, prior = prior_equal)
+
+Prior probabilities of groups:
+real fake 
+ 0.5  0.5 
+
+Group means:
+       length     left    right    bottom   top     diag
+real 214.9529 129.9343 129.7086  8.351429 10.12 141.5386
+fake 214.8371 130.3286 130.2400 10.555714 11.18 139.5157
+
+Coefficients of linear discriminants:
+               LD1
+length  0.06763369
+left   -0.90266300
+right   0.96180503
+bottom  1.13155752
+top     1.25760323
+diag   -1.61864444
+
+=== QDA 模型 ===
+Call:
+qda(formula_s, data = train, prior = prior_equal)
+
+Prior probabilities of groups:
+real fake 
+ 0.5  0.5 
+
+Group means:
+       length     left    right    bottom   top     diag
+real 214.9529 129.9343 129.7086  8.351429 10.12 141.5386
+fake 214.8371 130.3286 130.2400 10.555714 11.18 139.5157
+
+LDA 群平均：
+       length     left    right    bottom   top     diag
+real 214.9529 129.9343 129.7086  8.351429 10.12 141.5386
+fake 214.8371 130.3286 130.2400 10.555714 11.18 139.5157
+
+LDA 區別軸係數：
+               LD1
+length  0.06763369
+left   -0.90266300
+right   0.96180503
+bottom  1.13155752
+top     1.25760323
+diag   -1.61864444
+
+=== 五折的真／假鈔分布 ===
+      fold
+        1  2  3  4  5
+  real 14 14 14 14 14
+  fake 14 14 14 14 14
+
+=== 五折 CV：LDA 與 QDA ===
+    accuracy balanced_accuracy sensitivity specificity false_negative false_positive
+LDA        1                 1           1           1              0              0
+QDA        1                 1           1           1              0              0
+
+=== 訓練、訓練集五折 CV、獨立測試集 ===
+
+LDA_Train (Pred x True)
+      True
+Pred   real fake
+  real   70    0
+  fake    0   70
+
+QDA_Train (Pred x True)
+      True
+Pred   real fake
+  real   70    0
+  fake    0   70
+
+LDA_5fold (Pred x True)
+      True
+Pred   real fake
+  real   70    0
+  fake    0   70
+
+QDA_5fold (Pred x True)
+      True
+Pred   real fake
+  real   70    0
+  fake    0   70
+
+LDA_Test (Pred x True)
+      True
+Pred   real fake
+  real   29    0
+  fake    1   30
+
+QDA_Test (Pred x True)
+      True
+Pred   real fake
+  real   29    0
+  fake    1   30
+    method accuracy balanced_accuracy sensitivity specificity false_negative false_positive
+ LDA_Train   1.0000            1.0000           1      1.0000              0              0
+ QDA_Train   1.0000            1.0000           1      1.0000              0              0
+ LDA_5fold   1.0000            1.0000           1      1.0000              0              0
+ QDA_5fold   1.0000            1.0000           1      1.0000              0              0
+  LDA_Test   0.9833            0.9833           1      0.9667              0              1
+  QDA_Test   0.9833            0.9833           1      0.9667              0              1
+null device 
+          1 
+
+=== LDA 先驗情境比較 ===
+            accuracy balanced_accuracy sensitivity specificity false_negative false_positive
+Equal_50_50   0.9833            0.9833           1      0.9667              0              1
+Rare_99_01    0.9833            0.9833           1      0.9667              0              1
+
+=== 假設流通中假鈔占 1% 的情境指標 ===
+     scenario prevalence_fake sensitivity specificity scenario_accuracy  PPV_fake
+1 prior 50/50            0.01           1   0.9666667             0.967 0.2325581
+2 prior 99/01            0.01           1   0.9666667             0.967 0.2325581
+
+成本門檻： 0.04761905 
+成本調整後的測試混淆矩陣：
+      True
+Pred   real fake
+  real   29    0
+  fake    1   30
+成本調整後指標：
+         accuracy balanced_accuracy       sensitivity       specificity    false_negative    false_positive 
+           0.9833            0.9833            1.0000            0.9667            0.0000            1.0000 
+
+=== 新紙幣分類（使用 140 張訓練建立模型）===
+LDA 預測： real 
+       real       fake
+1 0.9847479 0.01525211
+QDA 預測： real 
+       real        fake
+1 0.9999403 5.96616e-05
+null device 
+          1 
+null device 
+          1 
+
+=== sessionInfo（供檢查 R 與套件版本）===
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Chinese (Traditional)_Taiwan.utf8  LC_CTYPE=Chinese (Traditional)_Taiwan.utf8    LC_MONETARY=Chinese (Traditional)_Taiwan.utf8
+[4] LC_NUMERIC=C                                  LC_TIME=Chinese (Traditional)_Taiwan.utf8    
+
+time zone: Asia/Taipei
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] MASS_7.3-65       compiler_4.5.1    tools_4.5.1       rstudioapi_0.19.0
+
+=== 本程式產生的輸出檔案清單 ===
+ [1] "00_完整分析結果_R.txt"           "01_swiss_train_pairs.png"        "02_LDA_test_confusion.png"       "03_swiss_LDA_decision_slice.png"
+ [5] "04_swiss_QDA_decision_slice.png" "cost_sensitive_predictions.csv"  "data_split.csv"                  "group_means.csv"                
+ [9] "LDA_5fold_confusion.csv"         "LDA_Test_confusion.csv"          "LDA_Train_confusion.csv"         "new_bill_predictions.csv"       
+[13] "prevalence_1pct_scenario.csv"    "prior_scenario_metrics.csv"      "QDA_5fold_confusion.csv"         "QDA_Test_confusion.csv"         
+[17] "QDA_Train_confusion.csv"         "sessionInfo.txt"                 "swiss_LDA_QDA_metrics.csv"       "swiss_LDA_QDA_models.rds"       
+[21] "test_predictions.csv"            "training_5fold_predictions.csv" 
+
+【判讀提醒】原始輸出、混淆矩陣、CV 與測試集結果具有不同意義；詳見各節註解。
+
+完成。輸出目錄： C:\Users\USER\Downloads\ML Week6\lda-qda-svm\results\swiss_LDA_QDA 

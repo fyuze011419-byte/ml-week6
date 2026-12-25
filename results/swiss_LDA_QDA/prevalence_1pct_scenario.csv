@@ -1,0 +1,3 @@
+"scenario","prevalence_fake","sensitivity","specificity","scenario_accuracy","PPV_fake"
+"prior 50/50",0.01,1,0.966666666666667,0.967,0.232558139534884
+"prior 99/01",0.01,1,0.966666666666667,0.967,0.232558139534884

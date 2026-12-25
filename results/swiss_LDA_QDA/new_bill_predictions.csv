@@ -1,0 +1,3 @@
+"method","predicted_class","posterior_fake"
+"LDA","real",0.0152521117424543
+"QDA","real",5.96615957297935e-05

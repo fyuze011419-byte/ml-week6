@@ -1,0 +1,111 @@
+===========================================================
+PPTX：ML_week2r (1).pptx，82 頁；腳本：02_insect_SVM.R
+執行時間： 2026-12-24 21:34:28 CST 
+資料檔： C:/Users/USER/Downloads/ML Week6/lda-qda-svm/insect.csv  | 結果目錄： results/insect_SVM 
+===========================================================
+
+=== 昆蟲 SVM 分析 ===
+
+ a  b 
+10 10 
+     joint1          joint2         aedeagus    
+ Min.   :160.0   Min.   :107.0   Min.   :43.00  
+ 1st Qu.:181.5   1st Qu.:121.0   1st Qu.:48.50  
+ Median :189.5   Median :127.0   Median :50.00  
+ Mean   :193.7   Mean   :125.6   Mean   :49.70  
+ 3rd Qu.:208.8   3rd Qu.:131.0   3rd Qu.:51.25  
+ Max.   :242.0   Max.   :144.0   Max.   :54.00  
+
+=== 固定參數 LOOCV（與選模程序分開）===
+
+Linear C=1
+    True
+Pred  a  b
+   a 10  1
+   b  0  9
+
+RBF C=1, gamma=0.1
+    True
+Pred  a  b
+   a 10  1
+   b  0  9
+Outer LOOCV 01/20 | true=a pred=a | radial, C=1, gamma=1
+Outer LOOCV 02/20 | true=a pred=a | radial, C=1, gamma=0.1
+Outer LOOCV 03/20 | true=a pred=a | radial, C=1, gamma=1
+Outer LOOCV 04/20 | true=a pred=a | radial, C=1, gamma=1
+Outer LOOCV 05/20 | true=a pred=a | radial, C=1, gamma=1
+Outer LOOCV 06/20 | true=a pred=a | linear, C=0.1, gamma=0.333333
+Outer LOOCV 07/20 | true=a pred=a | radial, C=1, gamma=1
+Outer LOOCV 08/20 | true=a pred=a | radial, C=1, gamma=1
+Outer LOOCV 09/20 | true=a pred=a | radial, C=1, gamma=1
+Outer LOOCV 10/20 | true=a pred=a | linear, C=0.1, gamma=0.333333
+Outer LOOCV 11/20 | true=b pred=b | linear, C=1, gamma=0.333333
+Outer LOOCV 12/20 | true=b pred=b | linear, C=1, gamma=0.333333
+Outer LOOCV 13/20 | true=b pred=a | linear, C=0.1, gamma=0.333333
+Outer LOOCV 14/20 | true=b pred=b | radial, C=1, gamma=1
+Outer LOOCV 15/20 | true=b pred=b | linear, C=0.1, gamma=0.333333
+Outer LOOCV 16/20 | true=b pred=b | radial, C=1, gamma=1
+Outer LOOCV 17/20 | true=b pred=b | radial, C=1, gamma=1
+Outer LOOCV 18/20 | true=b pred=b | radial, C=1, gamma=1
+Outer LOOCV 19/20 | true=b pred=b | linear, C=10, gamma=0.333333
+Outer LOOCV 20/20 | true=b pred=b | radial, C=1, gamma=1
+
+=== SVM 巢狀 LOOCV：外層未見預測 ===
+    True
+Pred  a  b
+   a 10  1
+   b  0  9
+         accuracy balanced_accuracy           correct                 n 
+             0.95              0.95             19.00             20.00 
+
+=== 完整 20 筆資料的最佳參數（訓練集內 CV 選取）===
+ kernel cost gamma CV_accuracy CV_balanced_accuracy
+ radial    1     1           1                    1
+支持向量個數： 16 
+新昆蟲 x=(194,124,49) 的 SVM 分類： b 
+注意：SVM 類別預測不是 LDA 的事後機率；需要校準才可討論機率。
+
+=== 昆蟲 SVM 表現：請以巢狀 LOOCV 當作含調參程序的主要評估 ===
+                      method accuracy balanced_accuracy correct  n
+      SVM_linear_fixed_LOOCV     0.95              0.95      19 20
+         SVM_RBF_fixed_LOOCV     0.95              0.95      19 20
+            SVM_nested_LOOCV     0.95              0.95      19 20
+ SVM_final_training_apparent     1.00              1.00      20 20
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+
+結論提醒：小樣本估計不穩定；訓練 accuracy 不能當作泛化能力。
+
+=== sessionInfo（供檢查 R 與套件版本）===
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Chinese (Traditional)_Taiwan.utf8  LC_CTYPE=Chinese (Traditional)_Taiwan.utf8    LC_MONETARY=Chinese (Traditional)_Taiwan.utf8
+[4] LC_NUMERIC=C                                  LC_TIME=Chinese (Traditional)_Taiwan.utf8    
+
+time zone: Asia/Taipei
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] MASS_7.3-65       compiler_4.5.1    class_7.3-23      tools_4.5.1       proxy_0.4-29      rstudioapi_0.19.0 e1071_1.7-17     
+
+=== 本程式產生的輸出檔案清單 ===
+ [1] "00_完整分析結果_R.txt"              "01_insect_SVM_support_vectors.png"  "02_insect_SVM_CV_grid.png"         
+ [4] "03_insect_SVM_decision_slice.png"   "final_4fold_grid_scores.csv"        "insect_SVM_all_predictions.csv"    
+ [7] "insect_SVM_metrics.csv"             "insect_SVM_model.rds"               "nested_LOOCV_confusion.csv"        
+[10] "nested_LOOCV_outer_predictions.csv" "new_insect_SVM_prediction.csv"      "sessionInfo.txt"                   
+
+【判讀提醒】原始輸出、混淆矩陣、CV 與測試集結果具有不同意義；詳見各節註解。
+完成。輸出目錄： C:\Users\USER\Downloads\ML Week6\lda-qda-svm\results\insect_SVM 

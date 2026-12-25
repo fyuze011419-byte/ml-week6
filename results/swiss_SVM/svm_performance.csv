@@ -1,0 +1,4 @@
+"stage","accuracy","balanced_accuracy","sensitivity","specificity","false_negative","false_positive"
+"Training_apparent",1,1,1,1,0,0
+"Training_5fold_tuning_CV",0.992857142857143,0.992857142857143,1,0.985714285714286,0,1
+"Independent_Test",0.983333333333333,0.983333333333333,1,0.966666666666667,0,1

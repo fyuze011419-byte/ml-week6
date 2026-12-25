@@ -1,0 +1,160 @@
+===========================================================
+PPTX：ML_week2r (1).pptx，82 頁；腳本：01_insect_LDA_QDA.R
+執行時間： 2026-12-24 21:33:47 CST 
+資料檔： C:/Users/USER/Downloads/ML Week6/lda-qda-svm/insect.csv  | 結果目錄： results/insect_LDA_QDA 
+===========================================================
+
+=== 昆蟲資料：維度、結構、類別數 ===
+[1] 20  4
+'data.frame':	20 obs. of  4 variables:
+ $ species : Factor w/ 2 levels "a","b": 1 1 1 1 1 1 1 1 1 1 ...
+ $ joint1  : int  191 185 200 173 171 160 188 186 174 163 ...
+ $ joint2  : int  131 134 137 127 128 118 134 129 131 115 ...
+ $ aedeagus: int  53 50 52 50 49 47 54 51 52 47 ...
+
+ a  b 
+10 10 
+
+=== 各物種平均數 ===
+  species joint1 joint2 aedeagus
+1       a  179.1  128.4     50.5
+2       b  208.2  122.8     48.9
+null device 
+          1 
+
+=== LDA 模型摘要 ===
+Call:
+lda(formula_i, data = insect, prior = prior_equal)
+
+Prior probabilities of groups:
+  a   b 
+0.5 0.5 
+
+Group means:
+  joint1 joint2 aedeagus
+a  179.1  128.4     50.5
+b  208.2  122.8     48.9
+
+Coefficients of linear discriminants:
+                 LD1
+joint1    0.13225339
+joint2   -0.07941509
+aedeagus -0.52655608
+
+先驗機率：
+  a   b 
+0.5 0.5 
+
+各群平均：
+  joint1 joint2 aedeagus
+a  179.1  128.4     50.5
+b  208.2  122.8     48.9
+
+Fisher 區別軸係數（請勿與各群分類分數係數混淆）：
+                 LD1
+joint1    0.13225339
+joint2   -0.07941509
+aedeagus -0.52655608
+null device 
+          1 
+
+=== 投影片分類分數係數（保留精度，只在輸出時四捨五入）===
+ species   intercept       joint1     joint2   aedeagus
+       a -247.276237 -1.417358212 1.52045067 10.9539696
+       b -193.178397 -0.738132845 1.11259161  8.2496892
+
+=== 新昆蟲 x=(194,124,49) ===
+手動計算 LDA 分數：
+          a           b 
+202.3435153 205.1268149 
+手動計算事後機率：
+          a           b 
+0.058233332 0.941766668 
+MASS::predict 的事後機率：
+           a         b
+1 0.05823333 0.9417667
+預測物種： b 
+
+=== 延伸練習：joint1=190 的後驗機率 ===
+          a         b
+1 0.4834066 0.5165934
+
+=== 混淆矩陣（列 = 預測 Pred，欄 = 真實 True）===
+
+LDA_Training
+    True
+Pred  a  b
+   a 10  0
+   b  0 10
+         accuracy balanced_accuracy        error_rate           correct                 n 
+                1                 1                 0                20                20 
+
+LDA_LOOCV
+    True
+Pred  a  b
+   a 10  2
+   b  0  8
+         accuracy balanced_accuracy        error_rate           correct                 n 
+              0.9               0.9               0.1              18.0              20.0 
+
+QDA_Training
+    True
+Pred  a  b
+   a 10  0
+   b  0 10
+         accuracy balanced_accuracy        error_rate           correct                 n 
+                1                 1                 0                20                20 
+
+QDA_LOOCV
+    True
+Pred  a  b
+   a 10  1
+   b  0  9
+         accuracy balanced_accuracy        error_rate           correct                 n 
+             0.95              0.95              0.05             19.00             20.00 
+
+=== 總結：訓練準確率 vs. 留一法評估 ===
+       method accuracy balanced_accuracy error_rate correct  n
+ LDA_Training     1.00              1.00       0.00      20 20
+    LDA_LOOCV     0.90              0.90       0.10      18 20
+ QDA_Training     1.00              1.00       0.00      20 20
+    QDA_LOOCV     0.95              0.95       0.05      19 20
+null device 
+          1 
+null device 
+          1 
+
+兩張決策區域圖已輸出。
+
+=== sessionInfo（供檢查 R 與套件版本）===
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Chinese (Traditional)_Taiwan.utf8  LC_CTYPE=Chinese (Traditional)_Taiwan.utf8    LC_MONETARY=Chinese (Traditional)_Taiwan.utf8
+[4] LC_NUMERIC=C                                  LC_TIME=Chinese (Traditional)_Taiwan.utf8    
+
+time zone: Asia/Taipei
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] MASS_7.3-65       compiler_4.5.1    tools_4.5.1       rstudioapi_0.19.0
+
+=== 本程式產生的輸出檔案清單 ===
+ [1] "00_完整分析結果_R.txt"             "01_insect_pairs.png"               "02_insect_LD1.png"                
+ [4] "03_insect_LDA_decision_slice.png"  "04_insect_QDA_decision_slice.png"  "group_means.csv"                  
+ [7] "insect_LDA_QDA_metrics.csv"        "insect_LDA_QDA_models.rds"         "insect_predictions.csv"           
+[10] "lda_linear_score_coefficients.csv" "LDA_LOOCV_confusion.csv"           "LDA_Training_confusion.csv"       
+[13] "new_insect_LDA_scores.csv"         "QDA_LOOCV_confusion.csv"           "QDA_Training_confusion.csv"       
+[16] "sessionInfo.txt"                  
+
+【判讀提醒】原始輸出、混淆矩陣、CV 與測試集結果具有不同意義；詳見各節註解。
+
+完成。輸出目錄： C:\Users\USER\Downloads\ML Week6\lda-qda-svm\results\insect_LDA_QDA 

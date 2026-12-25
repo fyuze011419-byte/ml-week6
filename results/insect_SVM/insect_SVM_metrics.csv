@@ -1,0 +1,5 @@
+"method","accuracy","balanced_accuracy","correct","n"
+"SVM_linear_fixed_LOOCV",0.95,0.95,19,20
+"SVM_RBF_fixed_LOOCV",0.95,0.95,19,20
+"SVM_nested_LOOCV",0.95,0.95,19,20
+"SVM_final_training_apparent",1,1,20,20

@@ -1,0 +1,163 @@
+===========================================================
+PPTX：ML_week2r (1).pptx，82 頁；腳本：04_swiss_SVM.R
+執行時間： 2026-12-24 21:35:12 CST 
+資料檔： swiss3.csv  | 結果目錄： results/swiss_SVM 
+===========================================================
+
+=== Swiss 鈔票資料 ===
+[1] 200   8
+
+real fake 
+ 100  100 
+
+=== Train / Test 的類別數 ===
+
+real fake 
+  70   70 
+
+real fake 
+  30   30 
+
+=== 示範模型：RBF SVM, C=1, gamma=0.1 ===
+
+Call:
+svm(formula = svm_formula, data = train, type = "C-classification", kernel = "radial", cost = 1, gamma = 0.1, scale = TRUE)
+
+
+Parameters:
+   SVM-Type:  C-classification 
+ SVM-Kernel:  radial 
+       cost:  1 
+
+Number of Support Vectors:  23
+
+支持向量個數： 23 
+
+=== 每個驗證折的類別數（預期每折 real/fake 各 14 張）===
+      fold
+        1  2  3  4  5
+  real 14 14 14 14 14
+  fake 14 14 14 14 14
+
+候選參數共 16 組
+   kernel  cost     gamma
+1  linear   0.1 0.1666667
+2  linear   1.0 0.1666667
+3  linear  10.0 0.1666667
+4  linear 100.0 0.1666667
+5  radial   0.1 0.0100000
+6  radial   1.0 0.0100000
+7  radial  10.0 0.0100000
+8  radial 100.0 0.0100000
+9  radial   0.1 0.1000000
+10 radial   1.0 0.1000000
+11 radial  10.0 0.1000000
+12 radial 100.0 0.1000000
+13 radial   0.1 1.0000000
+14 radial   1.0 1.0000000
+15 radial  10.0 1.0000000
+16 radial 100.0 1.0000000
+[01/16] linear C=0.1   gamma=0.166667 | CV BA=0.9857, Accuracy=0.9857, FN=0
+[02/16] linear C=1     gamma=0.166667 | CV BA=0.9786, Accuracy=0.9786, FN=1
+[03/16] linear C=10    gamma=0.166667 | CV BA=0.9786, Accuracy=0.9786, FN=1
+[04/16] linear C=100   gamma=0.166667 | CV BA=0.9786, Accuracy=0.9786, FN=1
+[05/16] radial C=0.1   gamma=0.01  | CV BA=0.9643, Accuracy=0.9643, FN=0
+[06/16] radial C=1     gamma=0.01  | CV BA=0.9929, Accuracy=0.9929, FN=0
+[07/16] radial C=10    gamma=0.01  | CV BA=0.9857, Accuracy=0.9857, FN=1
+[08/16] radial C=100   gamma=0.01  | CV BA=0.9786, Accuracy=0.9786, FN=1
+[09/16] radial C=0.1   gamma=0.1   | CV BA=0.9786, Accuracy=0.9786, FN=1
+[10/16] radial C=1     gamma=0.1   | CV BA=0.9929, Accuracy=0.9929, FN=0
+[11/16] radial C=10    gamma=0.1   | CV BA=0.9857, Accuracy=0.9857, FN=1
+[12/16] radial C=100   gamma=0.1   | CV BA=0.9857, Accuracy=0.9857, FN=1
+[13/16] radial C=0.1   gamma=1     | CV BA=0.9429, Accuracy=0.9429, FN=5
+[14/16] radial C=1     gamma=1     | CV BA=0.9714, Accuracy=0.9714, FN=3
+[15/16] radial C=10    gamma=1     | CV BA=0.9714, Accuracy=0.9714, FN=3
+[16/16] radial C=100   gamma=1     | CV BA=0.9714, Accuracy=0.9714, FN=3
+
+=== 五折 CV 最佳 SVM 參數 ===
+ kernel cost gamma CV_balanced_accuracy CV_accuracy CV_false_negative
+ radial    1  0.01            0.9928571   0.9928571                 0
+
+=== 最佳參數之五折 OOF 混淆矩陣（選模用，不是獨立測試）===
+      True
+Pred   real fake
+  real   69    0
+  fake    1   70
+
+=== 最終模型 ===
+
+Call:
+svm(formula = svm_formula, data = dat[, needed, drop = FALSE], type = "C-classification", kernel = as.character(param$kernel), 
+    cost = as.numeric(param$cost), gamma = as.numeric(param$gamma), scale = TRUE)
+
+
+Parameters:
+   SVM-Type:  C-classification 
+ SVM-Kernel:  radial 
+       cost:  1 
+
+Number of Support Vectors:  45
+
+
+支持向量總數： 45 
+
+訓練集混淆矩陣（Pred x True）：
+      True
+Pred   real fake
+  real   70    0
+  fake    0   70
+
+測試集混淆矩陣（Pred x True）：
+      True
+Pred   real fake
+  real   29    0
+  fake    1   30
+
+測試集指標：
+         accuracy balanced_accuracy       sensitivity       specificity    false_negative    false_positive 
+           0.9833            0.9833            1.0000            0.9667            0.0000            1.0000 
+                    stage accuracy balanced_accuracy sensitivity specificity false_negative false_positive
+        Training_apparent   1.0000            1.0000           1      1.0000              0              0
+ Training_5fold_tuning_CV   0.9929            0.9929           1      0.9857              0              1
+         Independent_Test   0.9833            0.9833           1      0.9667              0              1
+
+=== 新紙幣預測： real ===
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+
+提醒：SVM 之最佳調參 CV 成績可能因選模而樂觀；真正未見評估請看測試集。
+
+=== sessionInfo（供檢查 R 與套件版本）===
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Chinese (Traditional)_Taiwan.utf8  LC_CTYPE=Chinese (Traditional)_Taiwan.utf8    LC_MONETARY=Chinese (Traditional)_Taiwan.utf8
+[4] LC_NUMERIC=C                                  LC_TIME=Chinese (Traditional)_Taiwan.utf8    
+
+time zone: Asia/Taipei
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] MASS_7.3-65       compiler_4.5.1    class_7.3-23      tools_4.5.1       proxy_0.4-29      rstudioapi_0.19.0 e1071_1.7-17     
+
+=== 本程式產生的輸出檔案清單 ===
+ [1] "00_完整分析結果_R.txt"                 "01_svm_cv_grid.png"                    "02_svm_support_vectors_projection.png"
+ [4] "03_swiss_SVM_decision_slice.png"       "data_split.csv"                        "new_bill_SVM_prediction.csv"          
+ [7] "sessionInfo.txt"                       "svm_5fold_grid_scores.csv"             "svm_cv_fold_assignment.csv"           
+[10] "svm_performance.csv"                   "svm_selected_5fold_confusion.csv"      "svm_selected_5fold_oof.csv"           
+[13] "svm_test_confusion.csv"                "svm_test_predictions.csv"              "swiss_SVM_model.rds"                  
+
+【判讀提醒】原始輸出、混淆矩陣、CV 與測試集結果具有不同意義；詳見各節註解。
+完成。輸出目錄： C:\Users\USER\Downloads\ML Week6\lda-qda-svm\results\swiss_SVM 
